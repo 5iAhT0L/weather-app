@@ -1,4 +1,5 @@
 import axios from "axios";
+import weatherIcons from "./data/iconData";
 import { useState, useEffect } from "react";
 import {
   WiDaySunny,
@@ -96,6 +97,17 @@ function App() {
   useEffect(() => {
     fetchWeather();
   }, [city, unit]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      setCity(query);
+    }
+  };
+
+  function WeatherIcon({ code }) {
+    const iconSrc = weatherIcons[code] || "/weather-icons/clear-day.svg";
+    return <img src={iconSrc} alt="Weather icon" />;
+  }
 
   return (
     <main className="w-full h-screen bg-gradient-to-br from-[#1c1c1c] to-[#0d0d0d] text-[#EAEAEA] font-[Plus Jakarta Sans] flex">
